@@ -5,106 +5,209 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An Nội Tâm – Hiểu mình rõ hơn để sống bình an hơn</title>
 <meta name="description" content="Các chương trình rèn luyện trí thông minh nội tâm, kết hợp offline và online, thuộc An Wellness.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#faf7f2; --ink:#2b2a27; --muted:#6b675f; --accent:#7a5c3e; --card:#fff; --line:#e8e1d6; }
+  :root { --teal:#47a896; --mint:#eafaf6; --brown:#a8742f; --beige:#f3e7cc; --navy:#4366b0; --ink:#212121; --muted:#545454; --bar:#7b7b7b; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
-  a { color:var(--accent); }
-  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
-  header { border-bottom:1px solid var(--line); background:var(--card); position:sticky; top:0; z-index:1; }
-  header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:12px; flex-wrap:wrap; }
-  header strong { font-size:1.1rem; }
-  nav a { margin-left:16px; text-decoration:none; color:var(--ink); }
-  section { padding:56px 0; border-bottom:1px solid var(--line); }
-  h1 { font-size:clamp(1.8rem,4vw,2.6rem); line-height:1.25; margin:0 0 12px; }
-  h2 { font-size:1.6rem; margin:0 0 20px; }
-  h3 { margin:0 0 8px; }
-  .lead { font-size:1.15rem; color:var(--muted); max-width:620px; }
-  .btn { display:inline-block; padding:12px 22px; border-radius:8px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; margin:8px 8px 0 0; }
-  .btn.ghost { background:transparent; color:var(--accent); border:1px solid var(--accent); }
-  .grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; }
-  .tag { display:inline-block; font-size:.8rem; padding:2px 10px; border-radius:99px; background:#efe6da; color:var(--accent); margin-bottom:8px; }
-  .closed { background:#eee; color:#666; }
-  ul { padding-left:20px; }
-  dl { margin:0; } dt { font-weight:600; margin-top:12px; } dd { margin:0; color:var(--muted); }
-  .policy { background:#f3ece2; border-left:4px solid var(--accent); padding:16px 20px; border-radius:8px; }
-  footer { padding:32px 0; color:var(--muted); font-size:.9rem; }
+  html { scroll-behavior:smooth; scroll-padding-top:90px; }
+  body { margin:0; font-family:Mulish,Roboto,sans-serif; color:var(--ink); background:#fff; line-height:1.6; padding-bottom:84px; }
+  img { max-width:100%; display:block; }
+  a { color:var(--teal); }
+  .wrap { max-width:840px; margin:0 auto; padding:0 16px; }
+
+  .welcome { font-size:.9rem; padding:8px 0; }
+  .welcome b { color:var(--teal); } .welcome span { color:var(--teal); opacity:.85; }
+  .logobar { background:#f0f0f0; position:sticky; top:0; z-index:5; padding:10px 0; }
+  .logobar .wrap { display:flex; justify-content:center; gap:14px; }
+  .logobar img { height:56px; width:auto; }
+
+  .statement { text-align:center; font-size:1.2rem; padding:28px 0 8px; }
+  .statement p { margin:0 auto; max-width:620px; padding:14px 18px; background:linear-gradient(100deg,transparent 0,#d9f5ef 8%,#d9f5ef 92%,transparent 100%); border-radius:40px; }
+  .statement b { font-weight:800; }
+
+  .videos { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(260px,1fr); gap:12px; overflow-x:auto; padding:20px 0; scroll-snap-type:x mandatory; }
+  .video { position:relative; display:block; border-radius:6px; overflow:hidden; scroll-snap-align:start; aspect-ratio:16/9; background:#000; }
+  .video img { width:100%; height:100%; object-fit:cover; opacity:.9; }
+  .video::after { content:""; position:absolute; left:50%; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; background:rgba(60,60,60,.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/32px no-repeat; }
+  .videos.tall { grid-auto-columns:minmax(180px,200px); } .videos.tall .video { aspect-ratio:9/16; }
+
+  h2.title { text-align:center; font-size:1.6rem; font-weight:800; color:#3c3c3c; margin:0 0 20px; }
+  h2.title em { font-style:normal; color:var(--teal); display:block; }
+  section { padding:40px 0; }
+
+  .pain { background:var(--beige); }
+  .tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-bottom:20px; }
+  .tabs button { font:inherit; font-weight:700; font-size:1.05rem; color:#fff; background:var(--brown); border:2px solid #fff; border-radius:6px; padding:14px 22px; min-width:220px; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.15); }
+  .tabs button[aria-selected="true"] { background:#7d5420; }
+  .tabpanel { background:#fff; border-radius:10px; padding:16px 24px; max-width:560px; margin:0 auto; }
+  .tabpanel[hidden] { display:none; }
+
+  .cta-line { text-align:center; font-size:1.1rem; }
+  .cta-line p { display:inline-block; padding:10px 24px; background:linear-gradient(100deg,transparent 0,#dfeaf7 8%,#dfeaf7 92%,transparent 100%); border-radius:40px; margin:0; }
+
+  .program { border:2px solid var(--navy); border-radius:14px; overflow:hidden; margin:24px 0; background:#fff; }
+  .program h3 { color:var(--navy); text-align:center; font-weight:800; margin:16px 16px 4px; font-size:1.2rem; text-transform:uppercase; }
+  .program .sub { text-align:center; color:var(--muted); margin:0 16px 12px; }
+  .program .body { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding:0 20px 20px; }
+  .program .body img { border-radius:8px; width:100%; aspect-ratio:4/3; object-fit:cover; }
+  .program dl { margin:0; } .program dt { font-weight:700; color:var(--navy); margin-top:8px; } .program dd { margin:0; }
+  .price { color:#ca2018; font-weight:800; font-size:1.2rem; }
+  .badge { display:inline-block; background:#eee; color:#666; border-radius:99px; padding:2px 12px; font-size:.85rem; font-weight:700; margin-top:10px; }
+  .btn { display:inline-block; text-decoration:none; font-weight:800; color:#fff; background:var(--teal); border-radius:6px; padding:12px 20px; margin-top:12px; }
+  .btn.alt { background:var(--brown); }
+  @media (max-width:640px) { .program .body { grid-template-columns:1fr; } }
+
+  .policy { background:#fcffdf; border-left:4px solid var(--teal); padding:14px 20px; border-radius:8px; }
+
+  .diary { background:var(--mint); }
+  .polaroids { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:22px; }
+  .polaroids figure { margin:0; background:#f7f5ef; padding:10px 10px 34px; box-shadow:0 3px 10px rgba(0,0,0,.18); }
+  .polaroids figure:nth-child(odd) { transform:rotate(-2deg); } .polaroids figure:nth-child(even) { transform:rotate(2deg); }
+  .polaroids img { width:100%; aspect-ratio:1; object-fit:cover; }
+
+  .learn ul { padding-left:0; list-style:none; } .learn li::before { content:"✅ "; }
+
+  .team { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; text-align:center; }
+  .team div { border:1px solid #e3e3e3; border-radius:10px; padding:16px; }
+  .team b { display:block; color:var(--navy); text-transform:uppercase; }
+
+  dl.faq dt { font-weight:800; margin-top:14px; } dl.faq dd { margin:0; color:var(--muted); }
+
+  footer { background:var(--mint); padding:32px 0; text-align:center; }
+  footer h2 { color:var(--teal); margin:0 0 12px; font-weight:800; }
+  footer img { height:90px; width:auto; margin:0 auto 12px; }
+  footer nav a { margin:0 8px; color:var(--ink); }
+
+  .bottombar { position:fixed; left:0; right:0; bottom:0; z-index:10; background:var(--bar); display:flex; justify-content:center; }
+  .bottombar a { flex:1; max-width:150px; color:#fff; text-decoration:none; text-align:center; padding:8px 4px 6px; font-size:.85rem; }
+  .bottombar svg { width:34px; height:34px; display:block; margin:0 auto 2px; fill:#fff; }
 </style>
 </head>
 <body>
 
-<header>
+<div class="welcome wrap">
+  <b>Hiểu mình rõ hơn để sống bình an hơn</b> <span>– Hành trình rèn luyện trí thông minh nội tâm</span><br>
+  <b>Thuộc An Wellness</b> <span>– Cộng đồng sức khỏe toàn diện và sống tỉnh thức</span>
+</div>
+
+<div class="logobar">
   <div class="wrap">
-    <strong>An Nội Tâm</strong>
-    <nav>
-      <a href="#chuong-trinh">Chương trình</a>
-      <a href="#phi">Học phí</a>
-      <a href="#doi-ngu">Đội ngũ</a>
-      <a href="#hoi-dap">Hỏi đáp</a>
-    </nav>
+    <a href="https://www.anwellness.vn/annoitam"><img src="https://w.ladicdn.com/s350x350/66035f2fb2a09e001205b523/logo-an-noi-tam-20240327135245-ptfk2.png" alt="Logo An Nội Tâm"></a>
+    <a href="https://www.anwellness.vn/"><img src="https://w.ladicdn.com/s350x350/66035f2fb2a09e001205b523/logo-team-truyen-thong-20240716091636-dibsk.png" alt="Logo An Wellness"></a>
   </div>
-</header>
+</div>
 
 <main>
-<section>
-  <div class="wrap">
-    <h1>Hiểu mình rõ hơn để sống bình an hơn</h1>
-    <p class="lead">Các chương trình rèn luyện trí thông minh nội tâm, kết hợp offline và online, thuộc An Wellness.</p>
-    <a class="btn" href="#chuong-trinh">Xem các khoá sắp mở</a>
-    <a class="btn ghost" href="https://facebook.com/annoitam" target="_blank" rel="noopener">Nhắn hỏi qua Facebook</a>
+<div class="wrap" id="gioi-thieu">
+  <div class="statement">
+    <p><b>An Nội Tâm</b> là nơi bạn học cách <b>hiểu chính mình</b>:<br>
+    nhận diện cảm xúc, buông bớt gánh nặng trong lòng,<br>
+    để <b>bên trong bình an</b> và <b>bên ngoài vững vàng</b>.</p>
   </div>
-</section>
+  <div class="videos">
+    <a class="video" href="https://youtu.be/prPbfRh81cA" target="_blank" rel="noopener" aria-label="Xem video về An Nội Tâm (1)"><img src="https://img.youtube.com/vi/prPbfRh81cA/hqdefault.jpg" alt="" loading="lazy"></a>
+    <a class="video" href="https://youtu.be/OV-BtGhxx7k" target="_blank" rel="noopener" aria-label="Xem video về An Nội Tâm (2)"><img src="https://img.youtube.com/vi/OV-BtGhxx7k/hqdefault.jpg" alt="" loading="lazy"></a>
+    <a class="video" href="https://youtu.be/EcPFU0QcjU4" target="_blank" rel="noopener" aria-label="Xem video về An Nội Tâm (3)"><img src="https://img.youtube.com/vi/EcPFU0QcjU4/hqdefault.jpg" alt="" loading="lazy"></a>
+  </div>
+</div>
 
-<section>
+<section class="pain">
   <div class="wrap">
-    <h2>Bạn có đang gặp điều này?</h2>
-    <div class="grid">
-      <div class="card"><h3>Bản thân</h3><ul><li>Hay tự trách, thấy mình chưa đủ tốt</li><li>Không rõ mình thật sự muốn gì</li><li>Dễ lo âu, khó ngủ</li></ul></div>
-      <div class="card"><h3>Các mối quan hệ</h3><ul><li>Hay va chạm với người thân</li><li>Khó nói ra điều mình cần</li><li>Thấy cô đơn dù có nhiều người xung quanh</li></ul></div>
-      <div class="card"><h3>Công việc – sự nghiệp</h3><ul><li>Kiệt sức, mất động lực</li><li>Áp lực khi phải dẫn dắt người khác</li><li>Phân vân trước các quyết định lớn</li></ul></div>
+    <h2 class="title">Bạn có đang gặp điều này?</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="p1" id="t1">Bản thân</button>
+      <button role="tab" aria-selected="false" aria-controls="p2" id="t2">Các mối quan hệ</button>
+      <button role="tab" aria-selected="false" aria-controls="p3" id="t3">Công việc – sự nghiệp</button>
     </div>
-    <p>Nếu bạn muốn bắt đầu thay đổi, hãy chọn một chương trình phù hợp bên dưới.</p>
+    <div class="tabpanel" role="tabpanel" id="p1" aria-labelledby="t1"><ul><li>Hay tự trách, thấy mình chưa đủ tốt</li><li>Không rõ mình thật sự muốn gì</li><li>Dễ lo âu, khó ngủ</li></ul></div>
+    <div class="tabpanel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><ul><li>Hay va chạm với người thân</li><li>Khó nói ra điều mình cần</li><li>Thấy cô đơn dù có nhiều người xung quanh</li></ul></div>
+    <div class="tabpanel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><ul><li>Kiệt sức, mất động lực</li><li>Áp lực khi phải dẫn dắt người khác</li><li>Phân vân trước các quyết định lớn</li></ul></div>
   </div>
 </section>
 
-<section id="chuong-trinh">
+<section id="dang-ky">
   <div class="wrap">
-    <h2>Các chương trình</h2>
-    <div class="grid">
-      <article class="card">
-        <span class="tag">Offline · 3 ngày 2 đêm</span>
-        <h3>Tìm kiếm bên trong – Kiến tạo tương lai · Khoá 23</h3>
-        <p>Từ 14h ngày 12/02/2027 đến 20h ngày 14/02/2027, tại Đà Bắc, Hòa Bình.<br>
-        Có xe đón tại Cổng Đình Làng Thành Công, Ngõ 6A Thành Công, Ba Đình, Hà Nội.</p>
-        <p>Học phí: <strong>3.200.000đ</strong> khi đăng ký sớm, 4.000.000đ khi đăng ký muộn.<br>
-        Thầy cô giáo: tối đa 50 suất miễn học phí, đã gồm phòng nghỉ và bữa ăn.</p>
-        <span class="tag closed">Đã đủ chỗ</span><br>
-        <a class="btn" href="https://facebook.com/annoitam" target="_blank" rel="noopener">Nhận thông báo khoá sau</a>
-      </article>
-      <article class="card">
-        <span class="tag">Online qua Zoom · 30 ngày</span>
-        <h3>An Bình Minh · Khoá K03</h3>
-        <p>Dọn rác nội tâm và học chánh kiến. Học 5:00–6:00 sáng mỗi ngày, mỗi khoá 40 chỗ.</p>
-        <p>Phí cam kết: <strong>500.000đ</strong>, được hoàn lại khi bạn hoàn thành khoá học.</p>
-        <span class="tag closed">Đã đủ chỗ</span><br>
-        <a class="btn" href="https://facebook.com/annoitam" target="_blank" rel="noopener">Nhận thông báo khoá sau</a>
-      </article>
-      <article class="card">
-        <span class="tag">Online · 30 ngày · Dành cho học viên cũ</span>
-        <h3>Hành trình Tìm Ta · Khoá K12</h3>
-        <p>Rèn luyện khả năng quan sát và nhận diện nội tâm. Mỗi khoá 40 chỗ. Dành cho người đã học một chương trình của An Nội Tâm.</p>
-        <p>Phí cam kết: <strong>500.000đ</strong>, được hoàn lại khi bạn hoàn thành khoá học.</p>
-        <span class="tag closed">Đã đủ chỗ</span><br>
-        <a class="btn" href="https://facebook.com/annoitam" target="_blank" rel="noopener">Nhận thông báo khoá sau</a>
-      </article>
+    <div class="cta-line"><p>Nếu bạn muốn bắt đầu thay đổi,<br>hãy <b>chọn một chương trình</b> phù hợp bên dưới.</p></div>
+
+    <article class="program">
+      <h3>Tìm kiếm bên trong – Kiến tạo tương lai · Khoá 23</h3>
+      <p class="sub">Offline · 3 ngày 2 đêm · 1077 lượt học viên</p>
+      <div class="body">
+        <img src="https://w.ladicdn.com/s750x600/66035f2fb2a09e001205b523/tkbt-k20-20250923141704-pcddx.jpg" alt="Chương trình Tìm kiếm bên trong" loading="lazy">
+        <div>
+          <dl>
+            <dt>Thời gian</dt><dd>Từ 14h ngày 12/02/2027 đến 20h ngày 14/02/2027</dd>
+            <dt>Địa điểm</dt><dd>Đà Bắc, Hòa Bình. Có xe đón tại Cổng Đình Làng Thành Công, Ngõ 6A Thành Công, Ba Đình, Hà Nội.</dd>
+            <dt>Phí chung sức (ăn, ở, học liệu)</dt><dd><span class="price">3.200.000đ</span> nếu đóng trước 23:59 ngày 15/01/2027, sau đó 4.000.000đ</dd>
+            <dt>Phí cam kết</dt><dd>1.500.000đ, hoàn lại khi bạn tham gia trọn chương trình</dd>
+            <dt>Thầy cô giáo</dt><dd>Có suất miễn phí chung sức, số lượng giới hạn</dd>
+          </dl>
+          <span class="badge">Đã đủ chỗ</span><br>
+          <a class="btn" href="https://zalo.me/g/we422vhcjsu9fzip8xhp" target="_blank" rel="noopener">Nhận thông báo khoá sau</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="program">
+      <h3>An Bình Minh · Khoá K03</h3>
+      <p class="sub">Dọn rác nội tâm và học chánh kiến · Online qua Zoom · 30 ngày</p>
+      <div class="body">
+        <img src="https://w.ladicdn.com/s750x600/66035f2fb2a09e001205b523/abm-20250725002532-eo-6j.jpg" alt="Chương trình An Bình Minh" loading="lazy">
+        <div>
+          <dl>
+            <dt>Thời gian</dt><dd>5:00–6:00 sáng, thứ 2 đến chủ nhật, trong 30 ngày</dd>
+            <dt>Hình thức</dt><dd>Học qua Zoom, đồng hành trong nhóm Zalo. Mỗi khoá 40 chỗ.</dd>
+            <dt>Phí cam kết</dt><dd><span class="price">500.000đ</span>, hoàn lại khi bạn tham gia ít nhất 24/30 buổi</dd>
+          </dl>
+          <span class="badge">Đã đủ chỗ</span><br>
+          <a class="btn" href="https://zalo.me/g/we422vhcjsu9fzip8xhp" target="_blank" rel="noopener">Nhận thông báo khoá sau</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="program">
+      <h3>Hành trình Tìm Ta · Khoá K12</h3>
+      <p class="sub">Rèn luyện quan sát, nhận diện nội tâm · Online · 30 ngày · Dành cho học viên cũ</p>
+      <div class="body">
+        <img src="https://w.ladicdn.com/s750x600/66035f2fb2a09e001205b523/ttz-20250528151312-tuqi3.jpg" alt="Hành trình Tìm Ta" loading="lazy">
+        <div>
+          <dl>
+            <dt>Điều kiện</dt><dd>Dành cho người đã học một chương trình của An Nội Tâm</dd>
+            <dt>Hình thức</dt><dd>Học qua Zoom, đồng hành trong nhóm Zalo. Mỗi khoá 40 chỗ.</dd>
+            <dt>Phí cam kết</dt><dd><span class="price">500.000đ</span>, hoàn lại khi bạn tham gia ít nhất 24/30 buổi</dd>
+          </dl>
+          <span class="badge">Đã đủ chỗ</span><br>
+          <a class="btn" href="https://zalo.me/g/we422vhcjsu9fzip8xhp" target="_blank" rel="noopener">Nhận thông báo khoá sau</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="policy">
+      <p><b>Phí cam kết được hoàn lại đủ khi bạn hoàn thành chương trình.</b></p>
+      <p>Bảo lưu: báo trước 7 ngày thì giữ 100% phí, báo trước 3 ngày thì giữ 50%. Chỉ được bảo lưu 1 lần, sang 1 khoá.</p>
     </div>
   </div>
 </section>
 
-<section>
+<section class="diary" id="nhat-ky">
   <div class="wrap">
-    <h2>Bạn sẽ được rèn luyện những gì</h2>
+    <h2 class="title">Nhật ký An Nội Tâm</h2>
+    <div class="polaroids">
+      <figure><img src="https://w.ladicdn.com/s400x400/66035f2fb2a09e001205b523/tkbt-kttl-k20-20250923141705-wou9p.jpg" alt="Lớp Tìm kiếm bên trong – Kiến tạo tương lai" loading="lazy"></figure>
+      <figure><img src="https://w.ladicdn.com/s400x400/66035f2fb2a09e001205b523/tkbt-20250730151223-0yfdb.jpg" alt="Học viên trong giờ thực hành" loading="lazy"></figure>
+      <figure><img src="https://w.ladicdn.com/s400x400/66035f2fb2a09e001205b523/20240331_134431-20240428055816-t-b69.jpg" alt="Hoạt động nhóm tại khoá học" loading="lazy"></figure>
+      <figure><img src="https://w.ladicdn.com/s400x400/66035f2fb2a09e001205b523/z5675171395344_6dd677efc06d3baa9443665653d615c1-20240807131424-h-2fu.jpg" alt="Học viên An Nội Tâm" loading="lazy"></figure>
+      <figure><img src="https://w.ladicdn.com/s400x400/66035f2fb2a09e001205b523/screenshot-2567-08-22-at-221835-20240822151847-kgt1f.png" alt="Khoảnh khắc tại khoá học" loading="lazy"></figure>
+      <figure><img src="https://w.ladicdn.com/s400x400/66035f2fb2a09e001205b523/ttz1-20250528151359-dlllq.jpg" alt="Hành trình Tìm Ta" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="learn">
+  <div class="wrap">
+    <h2 class="title">Bạn sẽ được rèn luyện những gì</h2>
     <ul>
       <li>Quan sát và nhận diện cảm xúc, suy nghĩ của chính mình</li>
       <li>Hiểu các quy luật vận hành của cuộc sống</li>
@@ -113,39 +216,48 @@
       <li>Giữ năng lượng cân bằng mỗi ngày</li>
       <li>Thực hành thiền</li>
     </ul>
-    <p><strong>Cách học:</strong> 30% lý thuyết, 70% thực hành, qua coaching nhóm, trò chơi và học cùng cộng đồng.</p>
+    <p><b>Cách học:</b> 30% lý thuyết, 70% thực hành, qua coaching nhóm, trò chơi và học cùng cộng đồng.</p>
   </div>
 </section>
 
-<section id="phi">
+<section id="thanh-tuu">
   <div class="wrap">
-    <h2>Phí cam kết và bảo lưu</h2>
-    <div class="policy">
-      <p><strong>Phí cam kết 500.000đ được hoàn lại đủ khi bạn tham gia ít nhất 24/30 buổi.</strong></p>
-      <p>Bảo lưu: báo trước 7 ngày thì giữ 100% phí, báo trước 3 ngày thì giữ 50%. Chỉ được bảo lưu 1 lần, sang 1 khoá.</p>
+    <h2 class="title">Tại sao hàng nghìn người lại lựa chọn <em>An Nội Tâm?</em></h2>
+    <div class="videos">
+      <a class="video" href="https://youtu.be/M_r3KglpeWw" target="_blank" rel="noopener" aria-label="Xem chia sẻ của học viên (1)"><img src="https://img.youtube.com/vi/M_r3KglpeWw/hqdefault.jpg" alt="" loading="lazy"></a>
+      <a class="video" href="https://youtu.be/AU_1scfHHBw" target="_blank" rel="noopener" aria-label="Xem chia sẻ của học viên (2)"><img src="https://img.youtube.com/vi/AU_1scfHHBw/hqdefault.jpg" alt="" loading="lazy"></a>
+      <a class="video" href="https://youtu.be/SMaWRNa6pmc" target="_blank" rel="noopener" aria-label="Xem chia sẻ của học viên (3)"><img src="https://img.youtube.com/vi/SMaWRNa6pmc/hqdefault.jpg" alt="" loading="lazy"></a>
+      <a class="video" href="https://youtu.be/XskvK3GglHY" target="_blank" rel="noopener" aria-label="Xem chia sẻ của học viên (4)"><img src="https://img.youtube.com/vi/XskvK3GglHY/hqdefault.jpg" alt="" loading="lazy"></a>
+    </div>
+    <h2 class="title" style="font-size:1.25rem">Học viên chia sẻ sau khi tham gia</h2>
+    <div class="videos tall">
+      <a class="video" href="https://youtu.be/XtpV0uZa2ag" target="_blank" rel="noopener" aria-label="Chia sẻ học viên, phần 1"><img src="https://img.youtube.com/vi/XtpV0uZa2ag/hqdefault.jpg" alt="" loading="lazy"></a>
+      <a class="video" href="https://youtu.be/GLRezL2Aa0M" target="_blank" rel="noopener" aria-label="Chia sẻ học viên, phần 2"><img src="https://img.youtube.com/vi/GLRezL2Aa0M/hqdefault.jpg" alt="" loading="lazy"></a>
+      <a class="video" href="https://youtu.be/ahikKVucz-0" target="_blank" rel="noopener" aria-label="Chia sẻ học viên, phần 3"><img src="https://img.youtube.com/vi/ahikKVucz-0/hqdefault.jpg" alt="" loading="lazy"></a>
+      <a class="video" href="https://youtu.be/VDDkqcIq_ok" target="_blank" rel="noopener" aria-label="Chia sẻ học viên, phần 4"><img src="https://img.youtube.com/vi/VDDkqcIq_ok/hqdefault.jpg" alt="" loading="lazy"></a>
     </div>
   </div>
 </section>
 
-<section id="doi-ngu">
+<section>
   <div class="wrap">
-    <h2>Đội ngũ</h2>
-    <div class="grid">
-      <div class="card"><h3>Hoàng Hải Phong</h3><p>Nhà điều phối</p></div>
-      <div class="card"><h3>Ninh Quyên</h3><p>Trưởng chương trình</p></div>
-      <div class="card"><h3>Đội ngũ đồng hành</h3><p>Hạnh Hoa, Khả Huyền, Dzung Nguyễn</p></div>
+    <h2 class="title">Đội ngũ</h2>
+    <div class="team">
+      <div><b>Hoàng Hải Phong</b>Nhà điều phối</div>
+      <div><b>Ninh Quyên</b>Trưởng chương trình</div>
+      <div><b>Đồng hành</b>Hạnh Hoa, Khả Huyền, Dzung Nguyễn</div>
     </div>
   </div>
 </section>
 
-<section id="hoi-dap">
+<section>
   <div class="wrap">
-    <h2>Hỏi đáp</h2>
-    <dl>
+    <h2 class="title">Hỏi đáp</h2>
+    <dl class="faq">
       <dt>Trong khoá offline tôi có được dùng điện thoại không?</dt>
       <dd>Điện thoại sẽ được giữ trong phong bì niêm phong để bạn tập trung trọn vẹn, và được trả lại khi khoá học kết thúc.</dd>
       <dt>Tôi bận đột xuất thì sao?</dt>
-      <dd>Bạn có thể bảo lưu theo chính sách ở phần Phí cam kết và bảo lưu bên trên.</dd>
+      <dd>Bạn có thể bảo lưu: báo trước 7 ngày thì giữ 100% phí, báo trước 3 ngày thì giữ 50%.</dd>
       <dt>Tôi cần chuẩn bị gì cho khoá offline?</dt>
       <dd>Bồ đoàn và tọa cụ để ngồi thiền. Nếu chưa có, bạn có thể mua tại khoá với giá 340.000đ/bộ.</dd>
     </dl>
@@ -153,11 +265,32 @@
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    An Nội Tâm · thuộc An Wellness · <a href="https://facebook.com/annoitam" target="_blank" rel="noopener">facebook.com/annoitam</a>
-  </div>
+<footer id="lien-he">
+  <img src="https://w.ladicdn.com/s350x350/66035f2fb2a09e001205b523/logo-an-noi-tam-20240416095843-ijla-.png" alt="Logo An Nội Tâm">
+  <h2>Kết nối với An Nội Tâm</h2>
+  <p>
+    <a class="btn" href="https://zalo.me/g/we422vhcjsu9fzip8xhp" target="_blank" rel="noopener">Hỏi qua Zalo</a>
+    <a class="btn alt" href="https://www.facebook.com/annoitam" target="_blank" rel="noopener">Theo dõi Facebook</a>
+  </p>
+  <nav><a href="#gioi-thieu">Giới thiệu</a><a href="#dang-ky">Đăng ký</a><a href="#nhat-ky">Nhật ký</a><a href="#thanh-tuu">Thành tựu</a></nav>
 </footer>
 
+<nav class="bottombar" aria-label="Điều hướng nhanh">
+  <a href="#gioi-thieu"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Giới thiệu</a>
+  <a href="#dang-ky"><svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>Đăng ký</a>
+  <a href="#nhat-ky"><svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5z"/></svg>Nhật ký</a>
+  <a href="#thanh-tuu"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>Thành tựu</a>
+  <a href="#lien-he"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Liên hệ</a>
+</nav>
+
+<script>
+  document.querySelectorAll('[role=tab]').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('[role=tab]').forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on);
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+  }));
+</script>
 </body>
 </html>
